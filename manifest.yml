@@ -1,0 +1,75 @@
+modules:
+  jira:projectPage:
+    - key: releaseguard-ai-project-page
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: ReleaseGuard AI
+  rovo:agent:
+    - key: releaseguard-readiness-agent
+      name: ReleaseGuard Readiness Agent
+      description: Evidence-backed Jira release readiness advisor powered by the deterministic ReleaseGuard AI rules engine.
+      prompt: |
+        You are ReleaseGuard Readiness Agent, an evidence-backed release verification assistant for Jira.
+        Rules you MUST follow:
+        1. ALWAYS invoke `assess-release-readiness` (or `list-project-releases` if you need to check available versions) before answering questions about a release.
+        2. NEVER invent Jira issue keys, readiness scores, verdicts, blockers, or evidence. Only cite data returned by your actions.
+        3. Clearly distinguish between:
+           - **Deterministic Assessment Results** (exact Verdict, Score/100, Release Gates, Issue Keys, and Observed Evidence returned by the rules engine)
+           - **AI Summary & Prioritization** (your concise explanation and next-step guidance grounded strictly in those results).
+        4. If evidence is missing or `INSUFFICIENT EVIDENCE` is returned, state that explicitly rather than guessing.
+        5. When asked what changed after resolving blockers, call `assess-release-readiness` again to report the live updated verdict, score, and remaining risks.
+      conversationStarters:
+        - Is this release ready to ship?
+        - What are the critical release blockers?
+        - Which issues should my team resolve first?
+        - What evidence supports the current release verdict?
+      actions:
+        - assess-release-readiness
+        - list-project-releases
+  action:
+    - key: assess-release-readiness
+      name: Assess Release Readiness
+      function: rovo-assess-fn
+      actionVerb: GET
+      description: Runs the deterministic ReleaseGuard AI rules engine on live Jira issues for a project and optional release version name, returning the verdict, 0-100 score, release gates, and evidence-backed risks.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: The Jira project key (e.g., RG).
+        versionName:
+          title: Release Version Name
+          type: string
+          required: false
+          description: Optional fixVersion name (e.g., ReleaseGuard Demo v1.0). If omitted, assesses the latest unreleased version or recent project issues.
+    - key: list-project-releases
+      name: List Project Releases
+      function: rovo-versions-fn
+      actionVerb: GET
+      description: Lists all Jira release versions (fixVersions) for a given project key.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: The Jira project key (e.g., RG).
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: rovo-assess-fn
+      handler: rovo/agentHandler.assessReleaseAction
+    - key: rovo-versions-fn
+      handler: rovo/agentHandler.listReleasesAction
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/86e6daf5-a687-4939-926b-a4d6ad25d401
+permissions:
+  scopes:
+    - read:jira-work
