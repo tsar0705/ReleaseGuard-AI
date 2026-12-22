@@ -4,6 +4,8 @@
 
 ReleaseGuard AI is a Jira-native release readiness and risk assessment application built on **Atlassian Forge** for **Atlassian Codegeist 2026** (*Apps for Software Teams*).
 
+> **Judge Installation Guide:** See [**INSTALL.md**](https://github.com/tsar0705/ReleaseGuard-AI/blob/main/INSTALL.md) for the signed Forge installation link and step-by-step setup instructions.
+
 ---
 
 ## Problem & Target Users
