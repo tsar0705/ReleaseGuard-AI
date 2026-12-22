@@ -2,8 +2,8 @@
 
 **Effective Date:** December 22, 2026  
 **Project Status:** Independent Hackathon Prototype (Atlassian Codegeist 2026)  
-**Owner / Developer:** [OWNER_NAME — e.g., Anantharaman TS]  
-**Contact Email:** [SUPPORT_EMAIL]  
+**Owner / Developer:** Anantharaman TS  
+**Contact Email:** anantharaaman.ts@gmail.com  
 
 > **Notice:** ReleaseGuard AI is an independent hackathon prototype built for Atlassian Codegeist 2026. It is **not** an official Atlassian product and is provided as-is without formal compliance certifications or commercial warranties.
 
@@ -41,4 +41,4 @@ ReleaseGuard AI does **not** create, modify, or delete Jira issues, versions, or
 
 ## 6. Contact
 
-For questions, feedback, or support regarding ReleaseGuard AI, please contact: **[SUPPORT_EMAIL]**.
+For questions, feedback, or support regarding ReleaseGuard AI, please contact: **anantharaaman.ts@gmail.com**.

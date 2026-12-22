@@ -59,4 +59,4 @@ Atlassian Forge, Forge UI Kit (`@forge/react`), `@forge/bridge`, `@forge/api`, `
 ## Links (To Be Filled After Production Deployment & Recording)
 - **Forge Judge Installation Link:** `[PENDING PRODUCTION DEPLOYMENT]`
 - **Demo Video (YouTube, <5 min):** `[PENDING RECORDING]`
-- **Source Repository:** `[PENDING REPO URL]`
+- **Source Repository:** https://github.com/tsar0705/ReleaseGuard-AI

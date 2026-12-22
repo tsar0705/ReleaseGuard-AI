@@ -2,8 +2,8 @@
 
 **Effective Date:** December 22, 2026  
 **Project Status:** Independent Hackathon Prototype (Atlassian Codegeist 2026)  
-**Owner / Developer:** [OWNER_NAME — e.g., Anantharaman TS]  
-**Contact Email:** [SUPPORT_EMAIL]  
+**Owner / Developer:** Anantharaman TS  
+**Contact Email:** anantharaaman.ts@gmail.com  
 
 ---
 
@@ -39,4 +39,4 @@ The developer may update, suspend, or discontinue ReleaseGuard AI at any time wi
 
 ## 7. Contact
 
-For questions or support inquiries, contact: **[SUPPORT_EMAIL]**.
+For questions or support inquiries, contact: **anantharaaman.ts@gmail.com**.
